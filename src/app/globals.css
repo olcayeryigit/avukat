@@ -1,26 +1,88 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* ------------------------------------------------------------------------
+     1. YAZI TİPİ (FONT) TANIMLAMALARI
+     ------------------------------------------------------------------------ */
+  --font-serif: var(--font-cormorant), serif;
+  --font-sans: var(--font-inter), sans-serif;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* ------------------------------------------------------------------------
+     2. ARKA PLANLAR VE KURUMSAL RENK PALETİ (BG & COLORS)
+     ------------------------------------------------------------------------ */
+  --color-main: #0f172a; /* Sitenin En Arka Planı (bg-main) - Slate 900 */
+  --color-surface: #1e293b; /* Kart, Header ve Bölüm Arka Planı (bg-surface) - Slate 800 */
+  --color-surface-hover: #24324a; /* Kartların Üzerine Gelindiğinde Hafif Işıltı Verme */
+  --color-dropdown: #0b0f19; /* Açılır Menü Arka Planı (bg-dropdown) - Slate 950 türevi */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-gold: #c5a880; /* Kurumsal Başlık ve Vurgu Altın Sarısı */
+  --color-gold-hover: #b0936b; /* Buton ve Linklerin Hover Rengi */
+
+  --color-border-subtle: #334155; /* Yumuşak Çizgiler ve Sınırlar (border-border-subtle) */
+
+  /* ------------------------------------------------------------------------
+     3. ÖZEL BAŞLIK BOYUTLARI (Typography Variables)
+     ------------------------------------------------------------------------ */
+  --text-title-hero: 3.5rem;
+  --text-title-lg: 2.25rem;
+  --text-title-md: 1.5rem;
+} /* <-- @theme bloğunun eksik olan kapatma parantezi eklendi */
+
+@layer base {
+  /* ------------------------------------------------------------------------
+     1. HTML & BODY (Genel Sayfa Yapısı)
+     ------------------------------------------------------------------------ */
+  html,
+  body {
+    /* Tüm sitedeki varsayılan düz metinleri modern Inter (sans) fontu yapar */
+    @apply font-sans bg-main text-slate-100 antialiased;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* ------------------------------------------------------------------------
+     2. PARAGRAF VE DÜZ METİN AYARLARI (Paragraph)
+     ------------------------------------------------------------------------ */
+  p {
+    /* Okunabilirliği artırmak için yazı boyutunu text-base (16px) yapar, 
+       satır arasını açar (leading-relaxed) ve altlarına esnek boşluk bırakır. */
+    @apply font-sans text-base text-gray-300 leading-relaxed mb-4 last:mb-0;
+  }
+
+  /* ------------------------------------------------------------------------
+     3. BAŞLIK ETİKETLERİNİN BOYUT VE HİYERARŞİ AYARLARI (Headings)
+     Tüm başlıklar şık Cormorant (serif) fontunu kullanır ama boyutları farklıdır.
+     ------------------------------------------------------------------------ */
+  h1 {
+    /* Hero / En Büyük Sayfa Başlığı */
+    @apply font-serif text-4xl md:text-5xl lg:text-title-hero font-normal tracking-wide leading-tight mb-6 text-gray-100;
+  }
+
+  h2 {
+    /* Bölüm Başlıkları (Örn: Hakkımızda, Hizmetlerimiz ana başlığı) */
+    @apply font-serif text-3xl md:text-4xl lg:text-title-lg font-normal tracking-wide leading-snug mb-5 text-gray-100;
+  }
+
+  h3 {
+    /* Alt Bölüm / Kart Başlıkları (Örn: Miras Hukuku kartının içindeki başlık) */
+    @apply font-serif text-2xl md:text-title-md font-medium tracking-wide leading-snug mb-4 text-gray-200;
+  }
+
+  h4 {
+    /* Footer Başlıkları veya Küçük Blok Başlıkları */
+    @apply font-serif text-xl md:text-2xl font-medium tracking-wide leading-normal mb-3 text-gray-200;
+  }
+
+  h5 {
+    @apply font-serif text-lg md:text-xl font-semibold tracking-wide leading-normal mb-2.5 text-gray-300;
+  }
+
+  h6 {
+    @apply font-serif text-base md:text-lg font-semibold tracking-wide leading-normal mb-2 text-gray-300;
+  }
+
+  /* ------------------------------------------------------------------------
+     4. EKSTRA ETKİLEŞİMLER
+     ------------------------------------------------------------------------ */
+  ::selection {
+    @apply bg-gold/30 text-white;
+  }
 }
