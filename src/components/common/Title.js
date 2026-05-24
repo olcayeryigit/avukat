@@ -6,10 +6,7 @@ export default function Title({
   ...props
 }) {
   return (
-    <Component
-      className={`font-serif text-3xl md:text-4xl lg:text-5xl font-normal text-gray-100 tracking-wide leading-tight ${className}`}
-      {...props}
-    >
+    <Component className={` ${className}`} {...props}>
       {children}
     </Component>
   );
